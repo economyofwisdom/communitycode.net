@@ -712,9 +712,9 @@ export const layer = Layer.effect(
       )
     })
     const fallback = Effect.fn("ModelResolver.fallback")(function* () {
+      // The default or nothing: another provider's model would get the prompt without anybody choosing it.
       const model = yield* models.default()
-      if (model && hasPackage(model)) return model
-      return (yield* models.available()).find((model) => hasPackage(model) && Model.supportsText(model))
+      return model && hasPackage(model) ? model : undefined
     })
     return Service.of({
       resolve: Effect.fn("ModelResolver.resolve")(function* (requested) {

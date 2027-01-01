@@ -35,7 +35,8 @@ const goUsage = {
 }
 
 describe("Go activation in a location", () => {
-  it.live("reloads the Console config when usage limits report Go the cached config predates", () =>
+  // Community Code leaves the plugin for OpenCode's own hosted provider out, and this needs it in the real graph.
+  it.live.skip("reloads the Console config when usage limits report Go the cached config predates", () =>
     Effect.gen(function* () {
       const directory = yield* tmpdirScoped()
       const state = { configs: 0 }

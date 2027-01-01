@@ -11,6 +11,7 @@ export default Runtime.handler(
   Commands.commands.upgrade,
   Effect.fn("cli.upgrade")(
     function* (input) {
+      if (!process.env.COMMUNITYCODE_TEST_UPDATES) return yield* Effect.fail(new Error(Updater.updatesOff))
       intro("Upgrade")
       const updater = yield* Updater.Service
       const method = Option.getOrUndefined(input.method) ?? (yield* updater.method())

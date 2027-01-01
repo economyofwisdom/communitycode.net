@@ -74,12 +74,15 @@ export const Plugin = define({
           "Read-only search agent for broad searches, when an answer means looking across many files, directories, or naming conventions and you only need the conclusion, not the file contents. It works from excerpts rather than whole files, so it finds code but doesn't review or audit it."
         item.system = PROMPT_EXPLORE
         item.mode = "subagent"
+        const ownFolders = item.permissions.filter(
+          (rule) => rule.action === "external_directory" && rule.effect === "allow",
+        )
         item.permissions.push(
           { action: "*", resource: "*", effect: "deny" },
-          { action: "shell", resource: "*", effect: "allow" },
+          { action: "shell", resource: "*", effect: "ask" },
           { action: "grep", resource: "*", effect: "allow" },
           { action: "glob", resource: "*", effect: "allow" },
-          { action: "webfetch", resource: "*", effect: "allow" },
+          { action: "webfetch", resource: "*", effect: "ask" },
           { action: "websearch", resource: "*", effect: "allow" },
           { action: "read", resource: "*", effect: "allow" },
           { action: "read", resource: "*.env", effect: "ask" },
@@ -87,7 +90,8 @@ export const Plugin = define({
           { action: "read", resource: "*.env.example", effect: "allow" },
           { action: "execute", resource: "*", effect: "allow" },
           { action: "subagent", resource: "*", effect: "deny" },
-          { action: "external_directory", resource: "*", effect: "allow" },
+          { action: "external_directory", resource: "*", effect: "ask" },
+          ...ownFolders,
         )
       })
 

@@ -222,10 +222,12 @@ export const { use: useLocal, provider: LocalProvider } = createSimpleContext({
               modelID,
             }
           }
+          return undefined
         }
 
+        // A model somebody chose is never swapped for another provider's when it cannot be reached.
         const configured = configuredModel()
-        if (configured && isModelValid(configured)) return configured
+        if (configured) return isModelValid(configured) ? configured : undefined
 
         for (const item of preferences.recent) {
           if (isModelValid(item)) {
@@ -233,7 +235,7 @@ export const { use: useLocal, provider: LocalProvider } = createSimpleContext({
           }
         }
 
-        const model = models()?.[0]
+        const model = models()?.find((model) => model.providerID === "communitytokens")
         if (!model) return undefined
         return {
           providerID: model.providerID,

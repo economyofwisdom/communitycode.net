@@ -14,7 +14,8 @@ import { createRoutes } from "../src/routes"
 const consoleServer = "https://console.invalid"
 const mcpServer = "https://mcp.invalid/mcp"
 
-it.live("sends Console config and remote MCP requests through the embedder's fetch", () =>
+// Community Code leaves the plugin for OpenCode's own hosted Console out, which this test signs in to.
+it.live.skip("sends Console config and remote MCP requests through the embedder's fetch", () =>
   Effect.gen(function* () {
     const tmp = yield* tmpdirScoped("opencode-fetch-option-")
     const requested: string[] = []

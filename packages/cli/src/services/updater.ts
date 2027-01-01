@@ -124,6 +124,10 @@ export interface Interface {
 
 export class Service extends Context.Service<Service, Interface>()("@opencode/cli/Updater") {}
 
+/** Why this copy never looks for an update: the update service only knows OpenCode, which would replace it. */
+export const updatesOff =
+  "Community Code has no updates of its own yet. An OpenCode update would replace it, so updates are switched off."
+
 export function decodePolicy(text: string): Policy | undefined {
   // The CLI only projects this host-level preference instead of initializing
   // the location-scoped server configuration graph.
@@ -606,6 +610,10 @@ const make = Effect.gen(function* () {
   })
 
   const inspect = Effect.fnUntraced(function* () {
+    if (!process.env.COMMUNITYCODE_TEST_UPDATES) {
+      yield* Effect.logInfo("update check skipped", { reason: "community-code" })
+      return undefined
+    }
     if (OPENCODE_LOCAL || ["1", "true"].includes(process.env.OPENCODE_DISABLE_AUTOUPDATE?.toLowerCase() ?? "")) {
       yield* Effect.logInfo("update check skipped", {
         reason: OPENCODE_LOCAL ? "local-install" : "disabled",
@@ -661,6 +669,7 @@ const make = Effect.gen(function* () {
   })
 
   const check = Effect.fn("cli.updater.check")(function* () {
+    if (!process.env.COMMUNITYCODE_TEST_UPDATES) return { type: "unavailable" as const, message: updatesOff }
     if (OPENCODE_LOCAL)
       return {
         type: "unavailable" as const,

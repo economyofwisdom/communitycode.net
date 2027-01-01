@@ -58,7 +58,9 @@ for (const flag of [undefined, "1"]) {
             editor.models.update(providerID, unpriced, (model) => {
               model.time.released = 1500
             })
-            editor.update(other, () => {})
+            editor.update(other, (provider) => {
+              provider.package = "@opencode/ai/providers/openai-compatible"
+            })
             editor.models.update(other, local, () => {})
           })
           yield* models.transform((editor) => editor.default.set(providerID, free))
@@ -67,7 +69,8 @@ for (const flag of [undefined, "1"]) {
             disabled ? [paid, unpriced, local] : [free, paid, unpriced, local],
           )
           expect(yield* models.available()).toEqual(yield* models.all())
-          expect((yield* models.default())?.id).toBe(disabled ? paid : free)
+          // A chosen model that is gone is not swapped for another.
+          expect((yield* models.default())?.id).toBe(disabled ? undefined : free)
           expect((yield* models.get(providerID, free))?.id).toBe(disabled ? undefined : free)
           expect((yield* models.small(providerID))?.id).toBe(disabled ? undefined : free)
           if (!disabled) return
@@ -94,7 +97,10 @@ for (const flag of [undefined, "1"]) {
             editor.remove(providerID, paid)
             editor.remove(providerID, unpriced)
           })
-          expect((yield* models.default())?.providerID).toBe(other)
+          // Another provider has a model ready, and still neither the default nor the resolver picks it.
+          expect((yield* models.available()).map((model) => model.providerID)).toEqual([other])
+          expect(yield* models.default()).toBeUndefined()
+          expect(yield* resolver.fallback()).toBeUndefined()
           expect(yield* models.get(providerID, free)).toBeUndefined()
         }).pipe(Effect.provide(layer)),
       ),

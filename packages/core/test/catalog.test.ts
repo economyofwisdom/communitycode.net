@@ -750,7 +750,7 @@ describe("Provider and Model", () => {
     }),
   )
 
-  it.effect("ignores a configured default on a disabled provider", () =>
+  it.effect("picks no other model when the configured default is on a disabled provider", () =>
     Effect.gen(function* () {
       const providers = yield* Provider.Service
       const models = yield* Model.Service
@@ -768,10 +768,7 @@ describe("Provider and Model", () => {
       })
       yield* models.transform((editor) => editor.default.set(disabledProvider, disabledModel))
 
-      expect(yield* models.default()).toMatchObject({
-        providerID: enabledProvider,
-        id: fallbackModel,
-      })
+      expect(yield* models.default()).toBeUndefined()
     }),
   )
 
