@@ -7,6 +7,7 @@ import { Provider } from "../../provider.js"
 const providerID = Provider.ID.make("communitytokens")
 const integrationID = Integration.ID.make("communitytokens")
 const modelID = Model.ID.make("deepseek-v4.1-flash")
+const qwenID = Model.ID.make("qwen4-64k:latest")
 
 /** Community Tokens: computers that people share, behind one OpenAI-compatible address. */
 export const CommunityPlugin = define({
@@ -43,6 +44,19 @@ export const CommunityPlugin = define({
           settings: { reasoningEffort: effort },
         }))
         model.experimental = { ...model.experimental, defaultVariant: Model.VariantID.make("high") }
+      })
+      providers.models.update(providerID, qwenID, (model) => {
+        model.name = "Qwen 4 35B"
+        model.family = Model.Family.make("qwen")
+        model.capabilities = { tools: true, input: ["text"], output: ["text"] }
+        model.limit = { context: 65_536, output: 16_384 }
+        // Asked for nothing, Qwen writes about twice as much for the same result, and thinking off is cut at 4,096.
+        model.settings = { ...model.settings, reasoningEffort: "medium" }
+        model.variants = ["low", "medium", "high"].map((effort) => ({
+          id: Model.VariantID.make(effort),
+          settings: { reasoningEffort: effort },
+        }))
+        model.experimental = { ...model.experimental, defaultVariant: Model.VariantID.make("medium") }
       })
     })
     yield* ctx.model.transform((models) => {

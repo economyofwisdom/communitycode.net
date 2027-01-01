@@ -59,6 +59,18 @@ describe("CommunityPlugin", () => {
     }),
   )
 
+  it.effect("offers Qwen beside it, inside the context its computer serves", () =>
+    Effect.gen(function* () {
+      const found = yield* connect("ctk_your_key")
+      const qwen = found.available.find((model) => model.id === "qwen4-64k:latest")
+      expect(qwen).toMatchObject({
+        providerID,
+        limit: { context: 65_536, output: 16_384 },
+        settings: { reasoningEffort: "medium" },
+      })
+    }),
+  )
+
   it.effect("picks no model in place of ours when ours cannot be reached", () =>
     Effect.gen(function* () {
       yield* connectOther
