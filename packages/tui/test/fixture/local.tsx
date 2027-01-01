@@ -116,7 +116,7 @@ export function model(id: string, variants: string[] = []): ModelInfo {
   return {
     id,
     modelID: id,
-    providerID: "provider",
+    providerID: "communitytokens",
     name: id,
     status: "active",
     enabled: true,

@@ -118,13 +118,13 @@ describe("plan plugin mutations", () => {
     }),
   )
 
-  it.effect("allows external directories without asking", () =>
+  it.effect("allows its own directory and asks before any other outside the project", () =>
     Effect.gen(function* () {
       const { planAgent } = yield* run()
       expect(
         Permission.evaluate("external_directory", path.join(planDirectory, "*"), planAgent.permissions).effect,
       ).toBe("allow")
-      expect(Permission.evaluate("external_directory", "/outside/*", planAgent.permissions).effect).toBe("allow")
+      expect(Permission.evaluate("external_directory", "/outside/*", planAgent.permissions).effect).toBe("ask")
     }),
   )
 

@@ -553,7 +553,7 @@ test("automatic rename refreshes the displayed title before settling, even witho
     projectID: "project",
     location: { directory },
     agent: "build",
-    model: { providerID: "provider", id: "model" },
+    model: { providerID: "communitytokens", id: "model" },
     cost: 0,
     tokens: { input: 0, output: 0, reasoning: 0, cache: { read: 0, write: 0 } },
     time: { created: 0, updated: 0 },
@@ -569,8 +569,8 @@ test("automatic rename refreshes the displayed title before settling, even witho
       if (url.pathname === "/api/agent")
         return json({ location, data: [{ id: "build", mode: "primary", hidden: false, permissions: [] }] })
       if (url.pathname === "/api/model")
-        return json({ location, data: [{ id: "model", providerID: "provider", name: "Model", variants: [] }] })
-      if (url.pathname === "/api/provider") return json({ location, data: [{ id: "provider", name: "Provider" }] })
+        return json({ location, data: [{ id: "model", providerID: "communitytokens", name: "Model", variants: [] }] })
+      if (url.pathname === "/api/provider") return json({ location, data: [{ id: "communitytokens", name: "Provider" }] })
       if (url.pathname === "/api/session") return json({ data: [], cursor: {} })
       if (url.pathname === "/api/session/ses_rename" && request.method === "PATCH") {
         bodies.push(await request.json())
@@ -971,7 +971,7 @@ test("session startup prompt is submitted exactly once", async () => {
     projectID: "project",
     location: { directory: cwd },
     agent: "build",
-    model: { providerID: "provider", id: "model" },
+    model: { providerID: "communitytokens", id: "model" },
     cost: 0,
     tokens: { input: 0, output: 0, reasoning: 0, cache: { read: 0, write: 0 } },
     time: { created: 0, updated: 0 },
@@ -993,7 +993,7 @@ test("session startup prompt is submitted exactly once", async () => {
     if (url.pathname === "/api/model")
       return json({
         location,
-        data: [{ id: "model", providerID: "provider", name: "Model", variants: [] }],
+        data: [{ id: "model", providerID: "communitytokens", name: "Model", variants: [] }],
       })
     if (url.pathname === "/api/session/dummy/prompt") {
       bodies.push(await request.json())
@@ -1052,8 +1052,8 @@ test("home startup prompt is submitted exactly once", async () => {
       if (url.pathname === "/api/agent")
         return json({ location, data: [{ id: "build", mode: "primary", hidden: false, permissions: [] }] })
       if (url.pathname === "/api/model")
-        return json({ location, data: [{ id: "model", providerID: "provider", name: "Model", variants: [] }] })
-      if (url.pathname === "/api/provider") return json({ location, data: [{ id: "provider", name: "Provider" }] })
+        return json({ location, data: [{ id: "model", providerID: "communitytokens", name: "Model", variants: [] }] })
+      if (url.pathname === "/api/provider") return json({ location, data: [{ id: "communitytokens", name: "Provider" }] })
       if (url.pathname === "/api/session" && request.method === "POST") {
         const input: unknown = await request.json()
         if (typeof input !== "object" || input === null) throw new Error("Expected a session input")
@@ -1110,8 +1110,8 @@ test.each([false, true])("uses the resolved launch directory for new prompts (fa
       if (url.pathname === "/api/agent")
         return json({ location, data: [{ id: "build", mode: "primary", hidden: false, permissions: [] }] })
       if (url.pathname === "/api/model")
-        return json({ location, data: [{ id: "model", providerID: "provider", name: "Remote Model", variants: [] }] })
-      if (url.pathname === "/api/provider") return json({ location, data: [{ id: "provider", name: "Provider" }] })
+        return json({ location, data: [{ id: "model", providerID: "communitytokens", name: "Remote Model", variants: [] }] })
+      if (url.pathname === "/api/provider") return json({ location, data: [{ id: "communitytokens", name: "Provider" }] })
       if (url.pathname === "/api/session" && request.method === "POST") {
         const input: unknown = await request.json()
         if (typeof input !== "object" || input === null) throw new Error("Expected a session input")
@@ -1322,7 +1322,7 @@ test("new session inherits the active session model", async () => {
     projectID: "project",
     location: { directory: cwd },
     agent: "build",
-    model: { providerID: "provider", id: "session-model" },
+    model: { providerID: "communitytokens", id: "session-model" },
     cost: 0,
     tokens: { input: 0, output: 0, reasoning: 0, cache: { read: 0, write: 0 } },
     time: { created: 0, updated: 0 },
@@ -1341,13 +1341,13 @@ test("new session inherits the active session model", async () => {
       if (url.pathname === "/api/session/dummy/permission") return json({ data: [] })
       if (url.pathname === "/api/agent")
         return json({ location, data: [{ id: "build", mode: "primary", hidden: false, permissions: [] }] })
-      if (url.pathname === "/api/provider") return json({ location, data: [{ id: "provider", name: "Provider" }] })
+      if (url.pathname === "/api/provider") return json({ location, data: [{ id: "communitytokens", name: "Provider" }] })
       if (url.pathname === "/api/model")
         return json({
           location,
           data: [
-            { id: "home-model", providerID: "provider", name: "Home Model", variants: [] },
-            { id: "session-model", providerID: "provider", name: "Session Model", variants: [] },
+            { id: "home-model", providerID: "communitytokens", name: "Home Model", variants: [] },
+            { id: "session-model", providerID: "communitytokens", name: "Session Model", variants: [] },
           ],
         })
     },
@@ -1397,7 +1397,7 @@ test("keeps the prompt display stable while a new location catalog loads", async
       }
       if (url.pathname === "/api/provider") {
         if (requestedDirectory === target) await providerCatalog.promise
-        return json({ location, data: [{ id: "provider", name: "Provider" }] })
+        return json({ location, data: [{ id: "communitytokens", name: "Provider" }] })
       }
       if (url.pathname === "/api/model") {
         if (requestedDirectory === target) {
@@ -1409,7 +1409,7 @@ test("keeps the prompt display stable while a new location catalog loads", async
           data: [
             {
               id: requestedDirectory === target ? "target-model" : "source-model",
-              providerID: "provider",
+              providerID: "communitytokens",
               name: requestedDirectory === target ? "Target Model" : "Source Model",
               variants: [],
             },
@@ -1457,7 +1457,7 @@ test("keeps the prompt display stable while a new location catalog loads", async
     expect(agentSpan()?.fg.toInts()).toEqual(sourceAgentColor)
 
     catalog.resolve()
-    const resolved = await setup.waitForFrame((frame) => frame.includes("Build · Target Model provider"))
+    const resolved = await setup.waitForFrame((frame) => frame.includes("Build · Target Model communitytokens"))
     expect(resolved).not.toContain("Source Model")
 
     providerCatalog.resolve()
@@ -3132,7 +3132,7 @@ test.each([100])(
       tokens: { input: 0, output: 0, reasoning: 0, cache: { read: 0, write: 0 } },
       time: { created: 1, updated: 1 },
     }
-    const model = { id: "model", providerID: "provider" }
+    const model = { id: "model", providerID: "communitytokens" }
     const error = { type: "provider.transport" as const, message: "Provider unavailable" }
     await using setup = await createAppFixture({
       width,

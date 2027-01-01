@@ -1,3 +1,5 @@
+> **This is Community Code,** the Economy of Wisdom Foundation's version of OpenCode for the [Community Tokens](https://communitytokens.org) network. Start with [COMMUNITY.md](COMMUNITY.md). Everything below is OpenCode's own README, and its install commands give you OpenCode.
+
 <p align="center">
   <a href="https://opencode.ai">
     <picture>

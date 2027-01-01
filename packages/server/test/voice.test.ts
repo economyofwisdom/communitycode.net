@@ -239,7 +239,8 @@ const mockConsoleHttp = (consoleConfig: unknown) =>
     }),
   )
 
-it.live("discovers private realtime models from Console config with empty user overrides and from project config via directory header", () =>
+// Community Code leaves the plugin for OpenCode's own hosted Console out, which this test signs in to.
+it.live.skip("discovers private realtime models from Console config with empty user overrides and from project config via directory header", () =>
   Effect.gen(function* () {
     const prevOpencode = process.env.OPENCODE_API_KEY
     const prevOpenai = process.env.OPENAI_API_KEY

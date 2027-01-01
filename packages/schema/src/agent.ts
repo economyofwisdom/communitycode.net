@@ -57,6 +57,21 @@ export const Info = Schema.Struct({
             { action: "read", resource: "*.env", effect: "ask" },
             { action: "read", resource: "*.env.*", effect: "ask" },
             { action: "read", resource: "*.env.example", effect: "allow" },
+            // The model runs on somebody else's computer, so what it asks for waits for a yes before it runs a command,
+            // opens an address or leaves the project.
+            { action: "shell", resource: "*", effect: "ask" },
+            { action: "webfetch", resource: "*", effect: "ask" },
+            { action: "external_directory", resource: "*", effect: "ask" },
+            // The program's own controls, such as scheduled jobs: looking is fine, changing waits for a yes.
+            { action: "opencode_api", resource: "*", effect: "ask" },
+            { action: "opencode_api", resource: "GET *", effect: "allow" },
+            // Long outputs the program saved itself, which every agent reads back.
+            { action: "external_directory", resource: "*/opencode/shell/*", effect: "allow" },
+            { action: "external_directory", resource: "*/opencode/tool-output/*", effect: "allow" },
+            // These files start programs by themselves: Git runs hooks, and OpenCode loads plugins and servers.
+            ...[".git/*", "*/.git/*", ".opencode/*", "*/.opencode/*", "opencode.json*", "*/opencode.json*"].map(
+              (resource) => ({ action: "edit", resource, effect: "ask" as const }),
+            ),
           ],
         }) satisfies Info,
     })),

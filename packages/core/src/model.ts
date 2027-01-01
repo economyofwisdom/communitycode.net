@@ -391,7 +391,9 @@ const layer = Layer.effect(
           return model?.enabled ? model : undefined
         }
         const configured = enabled(value.data.defaultModel)
-        if (configured) return configured
+        // A chosen model that cannot be reached is never swapped for another: the prompt and the code would go to a
+        // provider nobody picked for them.
+        if (configured || value.data.defaultModel) return configured
         // Without a configured default, follow the last unarchived top-level Session, across all projects.
         const recent = yield* db
           .select({ model: SessionTable.model })

@@ -16,6 +16,15 @@ describe.concurrent("upgrade command", () => {
     expect(help.stdout).toContain("-m")
   })
 
+  test("installs nothing in Community Code, whatever it is asked for", async () => {
+    for (const args of [[], ["v9.9.9", "--method", "npm"]]) {
+      const result = await cli(args, { COMMUNITYCODE_TEST_UPDATES: "" })
+      expect(result.exitCode).toBe(1)
+      expect(result.events).toEqual([])
+      expect(result.stdout + result.stderr).toContain("Community Code has no updates of its own yet")
+    }
+  })
+
   test("detects the installation method and resolves the latest version", async () => {
     const result = await cli([])
     expect(result.exitCode).toBe(0)
@@ -99,6 +108,7 @@ async function cli(args: string[], env: Record<string, string> = {}, entry = "fi
           XDG_CACHE_HOME: path.join(root, "cache"),
           XDG_STATE_HOME: path.join(root, "state"),
           OPENCODE_DISABLE_AUTOUPDATE: "1",
+          COMMUNITYCODE_TEST_UPDATES: "1",
           ...env,
         },
         stdout: "pipe",

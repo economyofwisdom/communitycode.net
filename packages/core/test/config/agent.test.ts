@@ -184,7 +184,7 @@ permissions: [{ action: edit, resource: "*", effect: deny }]`,
       const permissions = yield* loadHomePermissions("C:\\Users\\test")
       const withAllowExternal: Permission.Ruleset = [
         { action: "external_directory", resource: "*", effect: "allow" },
-        ...permissions,
+        ...permissions.filter((rule) => rule.action !== "external_directory" || rule.resource !== "*"),
       ]
       expect(permissions).toContainEqual({
         action: "external_directory",

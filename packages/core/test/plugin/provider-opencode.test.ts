@@ -3033,12 +3033,11 @@ describe("OpencodePlugin with a Console config", () => {
     }),
   )
 
-  it.effect("falls back as usual when Console's model is one the client doesn't offer", () =>
+  it.effect("picks no other model when Console's model is one the client doesn't offer", () =>
     Effect.gen(function* () {
       const result = yield* consoleDefault("console-chat/removed")
       expect(result.console).toBeDefined()
-      expect(result.selected).toBeDefined()
-      expect(result.selected).toEqual(result.fallback)
+      expect(result.selected).toBeUndefined()
     }),
   )
 
