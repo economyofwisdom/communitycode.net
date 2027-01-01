@@ -8,7 +8,7 @@ Community Code is a coding agent for your terminal that runs on computers people
 
 1. Build it with Bun 1.4.4: `bun install`, then `bun run --cwd packages/cli build --single --skip-web-ui`. The program is in `packages/cli/dist`.
 2. Open it in a project folder, choose **Connect a provider**, then **Community Tokens**, and enter your key. You can also set `COMMUNITYTOKENS_API_KEY`.
-3. Ask for something. The default model is DeepSeek V4.1 Flash.
+3. Ask for something. The default model is DeepSeek V4.1 Flash. Type `/models` to choose Qwen 4 35B, or a model of your own in Ollama.
 
 A computer on the network answers only if its owner allows tools. Until one does, the gateway answers "tool calls are disabled on boxes serving this model".
 
@@ -21,7 +21,7 @@ A computer on the network answers only if its owner allows tools. Until one does
 
 | Change | Why |
 | :--- | :--- |
-| Our network is built in, with DeepSeek V4.1 Flash as the default | It works with a key and no settings file |
+| Our network is built in, with DeepSeek V4.1 Flash as the default and Qwen 4 35B beside it | It works with a key and no settings file |
 | OpenCode's hosted provider is left out | It answers without a key, so your work could go there unnoticed |
 | A model that cannot be reached is never swapped for another | Your prompt goes only where you chose |
 | It asks before a command, a web address, a folder outside the project, its own controls, and edits to files that start programs | OpenCode allows all of these unasked |
